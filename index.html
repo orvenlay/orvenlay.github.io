@@ -10,105 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: calm, precise studio site, few hues, lots of air
-   IDEA the brand's "gate": a ring with an opening that lets one point pass through
-   PICTURE a huge cropped gate ring with echo rings; a light point drifts out through the gap
-   COLOUR graphite #141B26 ground, light #EAF0F8 ink, cyan #7FD4FF accent, blue #3D6BFF support
-   TYPE Inter 600 display + Inter 400 text, as in the logo
-   LAYOUT laptop: ring bleeds off the right, title in the lower-left corner; phone: ring band, then title */
-:root{color-scheme:dark;--bg:#141B26;--bg2:#19212E;--line:#263142;--ink:#EAF0F8;--mute:#9AA8BC;--cy:#7FD4FF;--bl:#3D6BFF}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,46px)}
-h3{font-size:20px;line-height:1.25}
-p{margin:0}
-.lead{font-size:17px;color:var(--mute);max-width:62ch}
-
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.navin{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:20px;letter-spacing:-.01em}
-.brand svg{width:30px;height:30px}
-.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
-.links a:hover{color:var(--ink);background:var(--bg2)}
-.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px}
-.lang button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--mute);padding:0 12px;height:38px;min-width:44px;border-radius:7px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-
-/* hero */
-.hero{position:relative;overflow:hidden;min-height:min(86svh,780px);display:grid;align-items:end;padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.hero .art{position:absolute;top:50%;right:-14vw;width:min(78vw,940px);aspect-ratio:1;transform:translateY(-52%)}
-.hero .art svg{width:100%;height:100%;display:block}
-@media(min-width:1200px){.hero .art{right:max(2vw,calc((100vw - 1240px) / 2));width:min(46vw,700px)}}
-.htext{position:relative;max-width:1240px;width:100%;margin:0 auto}
-.htext h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.035em;line-height:.95}
-.htext .sub{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:18px 0 14px;max-width:22ch;line-height:1.25}
-.htext .lead{max-width:46ch}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
-.btn.p{background:var(--cy);color:#0E1520}
-.btn.p:hover{background:#A6E2FF}
-.btn.s{border:1px solid var(--line);color:var(--ink)}
-.btn.s:hover{border-color:var(--mute)}
-.dot{animation:pass 7s cubic-bezier(.45,0,.3,1) infinite}
-@keyframes pass{0%{transform:translate(-190px,0);opacity:0}12%{opacity:1}70%{transform:translate(170px,0);opacity:1}100%{transform:translate(380px,0);opacity:0}}
-@media(prefers-reduced-motion:reduce){.dot{animation:none;transform:translate(170px,0)}html{scroll-behavior:auto}}
-
-/* about */
-.about{background:var(--bg2);border-block:1px solid var(--line)}
-.agrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-.atext{display:grid;gap:18px;font-size:17px}
-.atext p+p{color:var(--mute)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:12px}
-.facts div{background:var(--bg);padding:20px}
-.facts b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--cy);white-space:nowrap}
-.facts span{color:var(--mute);font-size:14px}
-
-/* what we do */
-.dhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.dhead .lead{max-width:44ch}
-.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.dir{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
-.dir svg{width:100%;height:120px;display:block;margin-bottom:6px}
-.dir p{color:var(--mute)}
-
-/* principles */
-.pr{background:linear-gradient(160deg,#16203A,var(--bg) 70%);border-top:1px solid var(--line)}
-.pgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
-.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin:0;padding:0;list-style:none}
-.plist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
-.plist svg{width:44px;height:44px}
-.plist h3{margin:8px 0 8px}
-.plist p{color:var(--mute)}
-
-/* closing + footer */
-.close{text-align:left}
-.cbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,56px);background:radial-gradient(120% 140% at 100% 50%,#1C2E52 0%,var(--bg2) 55%)}
-.cbox svg{width:clamp(90px,12vw,150px);height:auto}
-.cbox .lead{margin-top:14px}
-footer{border-top:1px solid var(--line)}
-.fin{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
-
-@media(max-width:900px){.agrid,.pgrid{grid-template-columns:minmax(0,1fr)}.dirs{grid-template-columns:minmax(0,1fr)}.dir{grid-template-columns:140px minmax(0,1fr);column-gap:24px}.dir svg{grid-row:span 2;height:110px;margin:0}}
-@media(max-width:720px){.links{display:none}.lang{margin-left:auto}}
-@media(max-width:600px){
-.hero{min-height:0;display:block;padding-top:0}
-.hero .art{position:relative;top:auto;right:auto;transform:none;width:118%;margin:-6% -9% -4%}
-.plist{grid-template-columns:minmax(0,1fr)}
-.facts{grid-template-columns:minmax(0,1fr)}
-.dir{grid-template-columns:minmax(0,1fr)}.dir svg{grid-row:auto;height:100px}
-.cbox{grid-template-columns:minmax(0,1fr)}.cbox svg{order:-1}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -123,8 +25,10 @@ footer{border-top:1px solid var(--line)}
 <a class="brand" href="#top" aria-label="Orvenlay"><svg aria-hidden="true"><use href="#mark"/></svg>Orvenlay</a>
 <div class="links">
 <a href="#about" data-ru="О компании" data-en="About">О компании</a>
-<a href="#work" data-ru="Чем занимаемся" data-en="What we do">Чем занимаемся</a>
-<a href="#principles" data-ru="Принципы" data-en="Principles">Принципы</a>
+<a href="#products" data-ru="Продукты" data-en="Products">Продукты</a>
+<a href="#support" data-ru="Поддержать" data-en="Support us">Поддержать</a>
+<a href="#feedback" data-ru="Отзывы" data-en="Feedback">Отзывы</a>
+<a href="#contact" data-ru="Связаться" data-en="Contact">Связаться</a>
 </div>
 <div class="lang" role="group" aria-label="Язык / Language">
 <button id="l-ru" type="button" aria-pressed="true">RU</button>
@@ -159,8 +63,8 @@ footer{border-top:1px solid var(--line)}
 <p class="sub" data-ru="Независимая студия разработки программ" data-en="An independent software studio">Независимая студия разработки программ</p>
 <p class="lead" data-ru="Делаем мобильные приложения и инструменты для серверов: простые снаружи, надёжные внутри." data-en="We build mobile apps and server tools that are simple on the outside and solid on the inside.">Делаем мобильные приложения и инструменты для серверов: простые снаружи, надёжные внутри.</p>
 <div class="cta">
-<a class="btn p" href="#about" data-ru="О компании" data-en="About us">О компании</a>
-<a class="btn s" href="#work" data-ru="Чем занимаемся" data-en="What we do">Чем занимаемся</a>
+<a class="btn p" href="#products" data-ru="Наши продукты" data-en="Our products">Наши продукты</a>
+<a class="btn s" href="#about" data-ru="О компании" data-en="About us">О компании</a>
 </div>
 </div>
 </header>
@@ -208,6 +112,47 @@ footer{border-top:1px solid var(--line)}
 </div>
 </section>
 
+<section class="band alt" id="products">
+<div class="wrap">
+<div class="dhead">
+<h2 data-ru="Наши продукты" data-en="Our products">Наши продукты</h2>
+<p class="lead" data-ru="Два продукта, которые работают вместе: приложение для телефона и панель для серверов, к которым оно подключается." data-en="Two products that work together: a phone app and a panel for the servers it connects to.">Два продукта, которые работают вместе: приложение для телефона и панель для серверов, к которым оно подключается.</p>
+</div>
+<div class="prods">
+<article class="prod">
+<div class="pic" aria-hidden="true"><svg viewBox="0 0 120 150"><rect x="20" y="4" width="80" height="142" rx="14" fill="#0E141D" stroke="#3A4860" stroke-width="2"/><rect x="27" y="16" width="66" height="118" rx="8" fill="#1B2638"/><circle cx="60" cy="62" r="22" fill="none" stroke="#3D6BFF" stroke-width="6" opacity=".35"/><circle cx="60" cy="62" r="22" fill="none" stroke="#7FD4FF" stroke-width="6" stroke-dasharray="100 200" stroke-linecap="round" transform="rotate(-90 60 62)"/><circle cx="60" cy="62" r="6" fill="#7FD4FF"/><rect x="36" y="98" width="48" height="10" rx="5" fill="#7FD4FF"/><rect x="42" y="114" width="36" height="5" rx="2.5" fill="#3A4860"/></svg></div>
+<div>
+<h3>NOX <span class="tag">Android 7+</span></h3>
+<p style="margin-top:10px" data-ru="Приложение для защищённого подключения к интернету на движке Xray. Одна кнопка «Подключиться», автоматический выбор живого сервера, российские сайты и банки работают напрямую." data-en="An app for a protected internet connection, built on the Xray engine. One Connect button, automatic switch to a live server, Russian sites and banks keep working directly.">Приложение для защищённого подключения к интернету на движке Xray. Одна кнопка «Подключиться», автоматический выбор живого сервера, российские сайты и банки работают напрямую.</p>
+<ul>
+<li data-ru="Русский и английский языки" data-en="Russian and English">Русский и английский языки</li>
+<li data-ru="Подписка через Telegram-бота, до 3 устройств" data-en="Subscription via Telegram bot, up to 3 devices">Подписка через Telegram-бота, до 3 устройств</li>
+<li data-ru="Пока только Android, файлом APK" data-en="Android only for now, as an APK file">Пока только Android, файлом APK</li>
+</ul>
+</div>
+<div class="cta" style="margin-top:4px">
+<a class="btn p" href="nox.html" data-ru="Подробнее о NOX" data-en="More about NOX">Подробнее о NOX</a>
+</div>
+</article>
+<article class="prod">
+<div class="pic" aria-hidden="true"><svg viewBox="0 0 200 150"><rect x="14" y="14" width="172" height="122" rx="12" fill="#1B2638" stroke="#3A4860" stroke-width="2"/><rect x="14" y="14" width="46" height="122" rx="12" fill="#0E141D"/><rect x="24" y="32" width="26" height="6" rx="3" fill="#7FD4FF"/><rect x="24" y="48" width="26" height="6" rx="3" fill="#3A4860"/><rect x="24" y="64" width="26" height="6" rx="3" fill="#3A4860"/><rect x="24" y="80" width="26" height="6" rx="3" fill="#3A4860"/><g><rect x="72" y="30" width="102" height="22" rx="6" fill="#121A27"/><circle cx="84" cy="41" r="4" fill="#7FD4FF"/><rect x="94" y="38" width="44" height="6" rx="3" fill="#3A4860"/><rect x="146" y="38" width="20" height="6" rx="3" fill="#3D6BFF"/></g><g transform="translate(0 30)"><rect x="72" y="30" width="102" height="22" rx="6" fill="#121A27"/><circle cx="84" cy="41" r="4" fill="#7FD4FF"/><rect x="94" y="38" width="52" height="6" rx="3" fill="#3A4860"/><rect x="152" y="38" width="14" height="6" rx="3" fill="#3D6BFF"/></g><path d="M74 124 L96 112 L114 116 L136 100 L170 94" fill="none" stroke="#7FD4FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div>
+<h3>X-Fleet <span class="tag">Linux</span></h3>
+<p style="margin-top:10px" data-ru="Панель для управления серверами Xray: много серверов, пользователи и ссылки подписок в одном окне. Ставится на сервер одной командой, без Docker и отдельной базы данных." data-en="A panel to manage Xray servers: many servers, users and subscription links in one window. Installs on a server with one command, no Docker or separate database.">Панель для управления серверами Xray: много серверов, пользователи и ссылки подписок в одном окне. Ставится на сервер одной командой, без Docker и отдельной базы данных.</p>
+<ul>
+<li data-ru="Бесплатно скачать и пользоваться" data-en="Free to download and use">Бесплатно скачать и пользоваться</li>
+<li data-ru="Ubuntu 22.04+ и Debian 12+, amd64 и arm64" data-en="Ubuntu 22.04+ and Debian 12+, amd64 and arm64">Ubuntu 22.04+ и Debian 12+, amd64 и arm64</li>
+<li data-ru="Для тех, кто умеет зайти на сервер по SSH" data-en="For people who can log in to a server over SSH">Для тех, кто умеет зайти на сервер по SSH</li>
+</ul>
+</div>
+<div class="cta" style="margin-top:4px">
+<a class="btn p" href="x-fleet.html" data-ru="Подробнее о X-Fleet" data-en="More about X-Fleet">Подробнее о X-Fleet</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+
 <section class="band pr" id="principles">
 <div class="wrap pgrid">
 <div>
@@ -223,11 +168,69 @@ footer{border-top:1px solid var(--line)}
 </div>
 </section>
 
-<section class="band close">
+<section class="band alt" id="support">
+<div class="wrap split">
+<div>
+<h2 data-ru="Поддержать нас" data-en="Support us">Поддержать нас</h2>
+<p class="lead" data-ru="Если наши программы вам помогают, можно поддержать их развитие любой суммой в криптовалюте. Это добровольно и ни к чему не обязывает." data-en="If our software helps you, you can support its development with any amount in crypto. It is voluntary and comes with no strings attached.">Если наши программы вам помогают, можно поддержать их развитие любой суммой в криптовалюте. Это добровольно и ни к чему не обязывает.</p>
+</div>
+<div class="panel">
+<ul class="steps">
+<li><div data-ru="Деньги идут на серверы, тесты и новые версии NOX и X-Fleet." data-en="Money goes to servers, testing and new versions of NOX and X-Fleet.">Деньги идут на серверы, тесты и новые версии NOX и X-Fleet.</div></li>
+<li><div data-ru="Принимаем USDT в сетях TRON и TON, а также монету TON." data-en="We accept USDT on TRON and TON networks, and TON coin.">Принимаем USDT в сетях TRON и TON, а также монету TON.</div></li>
+<li><div data-ru="Поддержка не заменяет подписку NOX и не даёт скидок." data-en="Support does not replace a NOX subscription and gives no discounts.">Поддержка не заменяет подписку NOX и не даёт скидок.</div></li>
+</ul>
+<div class="cta"><a class="btn p" href="support.html" data-ru="Адреса для поддержки" data-en="Addresses to support us">Адреса для поддержки</a></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="feedback">
+<div class="wrap split">
+<div>
+<h2 data-ru="Отзывы и пожелания" data-en="Feedback and ideas">Отзывы и пожелания</h2>
+<p class="lead" data-ru="Расскажите, что нравится, что мешает и чего не хватает." data-en="Tell us what you like, what gets in the way and what is missing. We read every message.">Расскажите, что нравится, что мешает и чего не хватает.</p>
+<div class="chan">
+<a href="https://t.me/nox_connect_bot" target="_blank" rel="noopener"><b data-ru="Telegram-бот NOX" data-en="NOX Telegram bot">Telegram-бот NOX</b><span>@nox_connect_bot</span><i>→</i></a>
+<a href="https://github.com/richdodcom-pixel/nox-updates/issues" target="_blank" rel="noopener"><b data-ru="Ошибка в NOX на GitHub" data-en="Report a NOX bug on GitHub">Ошибка в NOX на GitHub</b><span>github.com · Issues</span><i>→</i></a>
+</div>
+</div>
+<div class="panel">
+<form id="fb" novalidate>
+<div>
+<p class="hint" style="margin-bottom:8px" data-ru="Что хотите написать" data-en="What is it about">Что хотите написать</p>
+<div class="seg" role="radiogroup">
+<input type="radio" name="kind" id="k1" value="review" checked><label for="k1" data-ru="Отзыв" data-en="Review">Отзыв</label>
+<input type="radio" name="kind" id="k2" value="idea"><label for="k2" data-ru="Пожелание" data-en="Idea">Пожелание</label>
+<input type="radio" name="kind" id="k3" value="bug"><label for="k3" data-ru="Ошибка" data-en="Bug">Ошибка</label>
+</div>
+</div>
+<div class="row2">
+<label for="fb-prod"><span data-ru="Продукт" data-en="Product">Продукт</span>
+<select id="fb-prod"><option value="NOX">NOX</option><option value="X-Fleet">X-Fleet</option><option value="site" data-ru="Сайт / другое" data-en="Website / other">Сайт / другое</option></select></label>
+<label for="fb-name"><span data-ru="Как к вам обращаться (необязательно)" data-en="Your name (optional)">Как к вам обращаться (необязательно)</span>
+<input id="fb-name" autocomplete="name"></label>
+</div>
+<label for="fb-text"><span data-ru="Сообщение" data-en="Message">Сообщение</span>
+<textarea id="fb-text" data-ph-ru="Например: хочу, чтобы в NOX был тёмный виджет…" data-ph-en="For example: I wish NOX had a dark widget…" placeholder="Например: хочу, чтобы в NOX был тёмный виджет…"></textarea></label>
+<div class="cta" style="margin-top:0;align-items:center">
+<button class="btn p" type="submit" data-ru="Отправить письмом" data-en="Send by email">Отправить письмом</button>
+<button class="copy" type="button" id="fb-copy" data-ru="Скопировать текст" data-en="Copy text">Скопировать текст</button>
+</div>
+<p class="ok" id="fb-ok" aria-live="polite"></p>
+<p class="hint" data-ru="Кнопка откроет вашу почту с готовым письмом на hello@orvenlay.online. Если почта не открылась, скопируйте текст и отправьте на этот адрес сами." data-en="The button opens your email app with a ready message to hello@orvenlay.online. If nothing opens, copy the text and send it to that address yourself.">Кнопка откроет вашу почту с готовым письмом на hello@orvenlay.online. Если почта не открылась, скопируйте текст и отправьте на этот адрес сами.</p>
+</form>
+</div>
+</div>
+</section>
+
+<section class="band" id="contact">
 <div class="wrap cbox">
 <div>
-<h2 data-ru="Мы только начинаем" data-en="We are just getting started">Мы только начинаем</h2>
-<p class="lead" data-ru="Скоро здесь появятся наши продукты и способы связаться с нами." data-en="Our products and ways to reach us will appear here soon.">Скоро здесь появятся наши продукты и способы связаться с нами.</p>
+<h2 data-ru="Связаться с нами" data-en="Contact us">Связаться с нами</h2>
+<p class="lead" data-ru="По вопросам о продуктах, сотрудничеству и всему остальному пишите на почту." data-en="For questions about our products, partnerships or anything else, email us.">По вопросам о продуктах, сотрудничеству и всему остальному пишите на почту.</p>
+<div class="mail" style="margin-top:22px"><a href="mailto:hello@orvenlay.online">hello@orvenlay.online</a><button class="copy" type="button" data-copy="hello@orvenlay.online" data-ru="Скопировать" data-en="Copy">Скопировать</button></div>
+<p class="hint" style="margin-top:12px" data-ru="Подписка и помощь с NOX быстрее всего через Telegram-бота @nox_connect_bot." data-en="For NOX subscriptions and help, the Telegram bot @nox_connect_bot is fastest.">Подписка и помощь с NOX быстрее всего через Telegram-бота @nox_connect_bot.</p>
 </div>
 <svg viewBox="0 0 82 81" aria-hidden="true"><use href="#mark"/></svg>
 </div>
@@ -236,31 +239,40 @@ footer{border-top:1px solid var(--line)}
 <footer>
 <div class="fin">
 <a class="brand" href="#top" style="font-size:17px"><svg aria-hidden="true" style="width:24px;height:24px"><use href="#mark"/></svg>Orvenlay</a>
+<span style="display:flex;gap:18px;flex-wrap:wrap"><a href="nox.html">NOX</a><a href="x-fleet.html">X-Fleet</a><a href="support.html" data-ru="Поддержать" data-en="Support us">Поддержать</a><a href="mailto:hello@orvenlay.online">hello@orvenlay.online</a></span>
 <span>© 2026 Orvenlay</span>
 </div>
 </footer>
 
+<script src="site.js"></script>
 <script>
 {
-  const echo = document.getElementById('echo');
-  const rings = [300, 345, 385];
-  echo.innerHTML = rings.map((r, i) => `<circle cx="400" cy="400" r="${r}" stroke-opacity="${(0.14 - i * 0.04).toFixed(2)}" stroke-width="${2 - i * 0.5}"/>`).join('');
-
-  const titles = { ru: 'Orvenlay — студия разработки', en: 'Orvenlay — software studio' };
-  const bRu = document.getElementById('l-ru');
-  const bEn = document.getElementById('l-en');
-  const setLang = (l) => {
-    document.documentElement.lang = l;
-    for (const el of document.querySelectorAll('[data-ru]')) el.textContent = el.dataset[l];
-    bRu.setAttribute('aria-pressed', String(l === 'ru'));
-    bEn.setAttribute('aria-pressed', String(l === 'en'));
-    try { localStorage.setItem('orv-lang', l); } catch (e) {}
+  const f = document.getElementById('fb');
+  const ok = document.getElementById('fb-ok');
+  const build = () => {
+    const en = document.documentElement.lang === 'en';
+    const kind = f.querySelector('input[name=kind]:checked');
+    const kindText = kind ? document.querySelector('label[for=' + kind.id + ']').textContent : '';
+    const prod = document.getElementById('fb-prod').value;
+    const name = document.getElementById('fb-name').value.trim();
+    const text = document.getElementById('fb-text').value.trim();
+    const subject = kindText + ' · ' + prod;
+    const body = text + (name ? '\n\n— ' + name : '');
+    return { en, subject, body, text };
   };
-  bRu.addEventListener('click', () => setLang('ru'));
-  bEn.addEventListener('click', () => setLang('en'));
-  let start = 'ru';
-  try { start = localStorage.getItem('orv-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
-  if (start !== 'ru') setLang(start);
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const m = build();
+    if (!m.text) { ok.textContent = m.en ? 'Please write a message first.' : 'Сначала напишите сообщение.'; document.getElementById('fb-text').focus(); return; }
+    location.href = 'mailto:hello@orvenlay.online?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+    ok.textContent = m.en ? 'Your email app should open now. Thank you!' : 'Сейчас откроется ваша почта. Спасибо!';
+  });
+  document.getElementById('fb-copy').addEventListener('click', async () => {
+    const m = build();
+    if (!m.text) { ok.textContent = m.en ? 'Please write a message first.' : 'Сначала напишите сообщение.'; return; }
+    try { await navigator.clipboard.writeText(m.subject + '\n\n' + m.body); ok.textContent = m.en ? 'Copied. Send it to hello@orvenlay.online' : 'Скопировано. Отправьте на hello@orvenlay.online'; }
+    catch (err) { ok.textContent = m.en ? 'Could not copy, please select the text manually.' : 'Не получилось скопировать, выделите текст вручную.'; }
+  });
 }
 </script>
 </body>
