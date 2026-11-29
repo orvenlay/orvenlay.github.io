@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orvenlay</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="Orvenlay — независимая студия разработки программ: мобильные приложения и инструменты для серверов.">
+<meta name="theme-color" content="#141B26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: calm, precise studio site, few hues, lots of air
+   IDEA the brand's "gate": a ring with an opening that lets one point pass through
+   PICTURE a huge cropped gate ring with echo rings; a light point drifts out through the gap
+   COLOUR graphite #141B26 ground, light #EAF0F8 ink, cyan #7FD4FF accent, blue #3D6BFF support
+   TYPE Inter 600 display + Inter 400 text, as in the logo
+   LAYOUT laptop: ring bleeds off the right, title in the lower-left corner; phone: ring band, then title */
+:root{color-scheme:dark;--bg:#141B26;--bg2:#19212E;--line:#263142;--ink:#EAF0F8;--mute:#9AA8BC;--cy:#7FD4FF;--bl:#3D6BFF}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:20px;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px}
+.lang button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--mute);padding:0 12px;height:38px;min-width:44px;border-radius:7px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(86svh,780px);display:grid;align-items:end;padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.hero .art{position:absolute;top:50%;right:-14vw;width:min(78vw,940px);aspect-ratio:1;transform:translateY(-52%)}
+.hero .art svg{width:100%;height:100%;display:block}
+@media(min-width:1200px){.hero .art{right:max(2vw,calc((100vw - 1240px) / 2));width:min(46vw,700px)}}
+.htext{position:relative;max-width:1240px;width:100%;margin:0 auto}
+.htext h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.035em;line-height:.95}
+.htext .sub{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:18px 0 14px;max-width:22ch;line-height:1.25}
+.htext .lead{max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.p{background:var(--cy);color:#0E1520}
+.btn.p:hover{background:#A6E2FF}
+.btn.s{border:1px solid var(--line);color:var(--ink)}
+.btn.s:hover{border-color:var(--mute)}
+.dot{animation:pass 7s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes pass{0%{transform:translate(-190px,0);opacity:0}12%{opacity:1}70%{transform:translate(170px,0);opacity:1}100%{transform:translate(380px,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none;transform:translate(170px,0)}html{scroll-behavior:auto}}
+
+/* about */
+.about{background:var(--bg2);border-block:1px solid var(--line)}
+.agrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.atext{display:grid;gap:18px;font-size:17px}
+.atext p+p{color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:12px}
+.facts div{background:var(--bg);padding:20px}
+.facts b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--cy);white-space:nowrap}
+.facts span{color:var(--mute);font-size:14px}
+
+/* what we do */
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.dhead .lead{max-width:44ch}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dir{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
+.dir svg{width:100%;height:120px;display:block;margin-bottom:6px}
+.dir p{color:var(--mute)}
+
+/* principles */
+.pr{background:linear-gradient(160deg,#16203A,var(--bg) 70%);border-top:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin:0;padding:0;list-style:none}
+.plist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.plist svg{width:44px;height:44px}
+.plist h3{margin:8px 0 8px}
+.plist p{color:var(--mute)}
+
+/* closing + footer */
+.close{text-align:left}
+.cbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,56px);background:radial-gradient(120% 140% at 100% 50%,#1C2E52 0%,var(--bg2) 55%)}
+.cbox svg{width:clamp(90px,12vw,150px);height:auto}
+.cbox .lead{margin-top:14px}
+footer{border-top:1px solid var(--line)}
+.fin{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+
+@media(max-width:900px){.agrid,.pgrid{grid-template-columns:minmax(0,1fr)}.dirs{grid-template-columns:minmax(0,1fr)}.dir{grid-template-columns:140px minmax(0,1fr);column-gap:24px}.dir svg{grid-row:span 2;height:110px;margin:0}}
+@media(max-width:720px){.links{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){
+.hero{min-height:0;display:block;padding-top:0}
+.hero .art{position:relative;top:auto;right:auto;transform:none;width:118%;margin:-6% -9% -4%}
+.plist{grid-template-columns:minmax(0,1fr)}
+.facts{grid-template-columns:minmax(0,1fr)}
+.dir{grid-template-columns:minmax(0,1fr)}.dir svg{grid-row:auto;height:100px}
+.cbox{grid-template-columns:minmax(0,1fr)}.cbox svg{order:-1}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="5.5" y1="5.5" x2="75.5" y2="75.5"><stop offset="0" stop-color="#7FD4FF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient>
+<symbol id="mark" viewBox="0 0 82 81"><path d="M63.48 21.22A30 30 0 1 0 63.48 59.78" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round"/><circle cx="70.5" cy="40.5" r="7.5" fill="#7FD4FF"/></symbol>
+</defs>
+</svg>
+
+<nav>
+<div class="navin">
+<a class="brand" href="#top" aria-label="Orvenlay"><svg aria-hidden="true"><use href="#mark"/></svg>Orvenlay</a>
+<div class="links">
+<a href="#about" data-ru="О компании" data-en="About">О компании</a>
+<a href="#work" data-ru="Чем занимаемся" data-en="What we do">Чем занимаемся</a>
+<a href="#principles" data-ru="Принципы" data-en="Principles">Принципы</a>
+</div>
+<div class="lang" role="group" aria-label="Язык / Language">
+<button id="l-ru" type="button" aria-pressed="true">RU</button>
+<button id="l-en" type="button" aria-pressed="false">EN</button>
+</div>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 800 800">
+<defs>
+<linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD4FF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3D6BFF" stop-opacity=".28"/><stop offset="1" stop-color="#3D6BFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7FD4FF" stop-opacity=".55"/><stop offset="1" stop-color="#7FD4FF" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="400" cy="400" r="390" fill="url(#glow)"/>
+<g id="echo" fill="none" stroke="#7FD4FF"></g>
+<path d="M584 245A240 240 0 1 0 584 555" fill="none" stroke="#0C1119" stroke-width="104" stroke-linecap="round" transform="translate(10 16)" opacity=".7"/>
+<path d="M584 245A240 240 0 1 0 584 555" fill="none" stroke="url(#gh)" stroke-width="104" stroke-linecap="round"/>
+<path d="M584 245A240 240 0 1 0 584 555" fill="none" stroke="#EAF0F8" stroke-opacity=".22" stroke-width="3" transform="translate(-30 -34) scale(1.085)" />
+<line x1="400" y1="400" x2="790" y2="400" stroke="#7FD4FF" stroke-opacity=".18" stroke-width="2" stroke-dasharray="2 10"/>
+<g class="dot" transform="translate(170 0)">
+<circle cx="470" cy="400" r="60" fill="url(#dg)"/>
+<circle cx="470" cy="400" r="30" fill="#7FD4FF"/>
+<circle cx="461" cy="391" r="9" fill="#EAF0F8" opacity=".7"/>
+</g>
+</svg>
+</div>
+<div class="htext">
+<h1>Orvenlay</h1>
+<p class="sub" data-ru="Независимая студия разработки программ" data-en="An independent software studio">Независимая студия разработки программ</p>
+<p class="lead" data-ru="Делаем мобильные приложения и инструменты для серверов: простые снаружи, надёжные внутри." data-en="We build mobile apps and server tools that are simple on the outside and solid on the inside.">Делаем мобильные приложения и инструменты для серверов: простые снаружи, надёжные внутри.</p>
+<div class="cta">
+<a class="btn p" href="#about" data-ru="О компании" data-en="About us">О компании</a>
+<a class="btn s" href="#work" data-ru="Чем занимаемся" data-en="What we do">Чем занимаемся</a>
+</div>
+</div>
+</header>
+
+<section class="band about" id="about">
+<div class="wrap agrid">
+<h2 data-ru="Небольшая команда, которая доводит дело до конца" data-en="A small team that sees things through">Небольшая команда, которая доводит дело до конца</h2>
+<div>
+<div class="atext">
+<p data-ru="Orvenlay создаёт программы с нуля: от первой идеи и дизайна до выпуска, обновлений и поддержки. Мы сами пишем код, сами настраиваем серверы и сами отвечаем за результат." data-en="Orvenlay builds software from scratch: from the first idea and design to release, updates and support. We write the code, run the servers and own the result ourselves.">Orvenlay создаёт программы с нуля: от первой идеи и дизайна до выпуска, обновлений и поддержки. Мы сами пишем код, сами настраиваем серверы и сами отвечаем за результат.</p>
+<p data-ru="Наш знак — кольцо с проходом. Это и есть то, чем мы занимаемся: делаем технологии, через которые легко и надёжно пройти, не думая о сложностях внутри." data-en="Our mark is a ring with an opening. That is what we do: we make technology you can pass through easily and reliably, without thinking about the complexity inside.">Наш знак — кольцо с проходом. Это и есть то, чем мы занимаемся: делаем технологии, через которые легко и надёжно пройти, не думая о сложностях внутри.</p>
+</div>
+<div class="facts">
+<div><b>2026</b><span data-ru="год основания" data-en="founded">год основания</span></div>
+<div><b>Android</b><span data-ru="и серверы Linux" data-en="and Linux servers">и серверы Linux</span></div>
+<div><b>RU · EN</b><span data-ru="языки наших программ" data-en="languages of our apps">языки наших программ</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="work">
+<div class="wrap">
+<div class="dhead">
+<h2 data-ru="Чем занимаемся" data-en="What we do">Чем занимаемся</h2>
+<p class="lead" data-ru="Три направления, которые дополняют друг друга: приложение в телефоне, серверы за ним и понятный интерфейс между ними." data-en="Three areas that fit together: the app on your phone, the servers behind it and a clear interface between them.">Три направления, которые дополняют друг друга: приложение в телефоне, серверы за ним и понятный интерфейс между ними.</p>
+</div>
+<div class="dirs">
+<article class="dir">
+<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="68" y="6" width="64" height="112" rx="12" fill="#0E141D" stroke="#3A4860" stroke-width="2"/><rect x="74" y="16" width="52" height="88" rx="6" fill="#1B2638"/><use href="#mark" x="86" y="38" width="28" height="28"/><rect x="82" y="76" width="36" height="8" rx="4" fill="#7FD4FF"/><rect x="88" y="90" width="24" height="4" rx="2" fill="#3A4860"/><rect x="92" y="10" width="16" height="3" rx="1.5" fill="#3A4860"/></svg>
+<h3 data-ru="Мобильные приложения" data-en="Mobile apps">Мобильные приложения</h3>
+<p data-ru="Приложения для Android: быстрые, лёгкие, на двух языках, с аккуратными обновлениями." data-en="Android apps: fast, lightweight, in two languages, with careful updates.">Приложения для Android: быстрые, лёгкие, на двух языках, с аккуратными обновлениями.</p>
+</article>
+<article class="dir">
+<svg viewBox="0 0 200 120" aria-hidden="true"><g id="srv"><rect x="40" y="10" width="120" height="28" rx="6" fill="#1B2638" stroke="#3A4860" stroke-width="2"/><circle cx="56" cy="24" r="4" fill="#7FD4FF"/><rect x="68" y="21" width="52" height="6" rx="3" fill="#3A4860"/><rect x="128" y="21" width="20" height="6" rx="3" fill="#3D6BFF"/></g><use href="#srv" y="36"/><use href="#srv" y="72"/></svg>
+<h3 data-ru="Инструменты для серверов" data-en="Server tools">Инструменты для серверов</h3>
+<p data-ru="Панели управления и наблюдение за серверами: нагрузка, скорость и состояние видны сразу." data-en="Control panels and server monitoring: load, speed and health at a glance.">Панели управления и наблюдение за серверами: нагрузка, скорость и состояние видны сразу.</p>
+</article>
+<article class="dir">
+<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="20" y="12" width="160" height="96" rx="10" fill="#1B2638" stroke="#3A4860" stroke-width="2"/><rect x="20" y="12" width="44" height="96" rx="10" fill="#0E141D"/><rect x="30" y="28" width="24" height="5" rx="2.5" fill="#7FD4FF"/><rect x="30" y="42" width="24" height="5" rx="2.5" fill="#3A4860"/><rect x="30" y="56" width="24" height="5" rx="2.5" fill="#3A4860"/><path d="M76 90 L98 70 L116 78 L140 50 L166 40" fill="none" stroke="url(#gh)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="166" cy="40" r="5" fill="#7FD4FF"/><rect x="76" y="24" width="50" height="6" rx="3" fill="#3A4860"/></svg>
+<h3 data-ru="Понятные интерфейсы" data-en="Clear interfaces">Понятные интерфейсы</h3>
+<p data-ru="Свой дизайн, продуманные экраны и подсказки, чтобы всё было ясно без инструкции." data-en="Our own design, thought-through screens and hints, so everything is clear without a manual.">Свой дизайн, продуманные экраны и подсказки, чтобы всё было ясно без инструкции.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band pr" id="principles">
+<div class="wrap pgrid">
+<div>
+<h2 data-ru="Во что мы верим" data-en="What we believe in">Во что мы верим</h2>
+<p class="lead" style="margin-top:18px" data-ru="Четыре правила, по которым мы принимаем решения." data-en="Four rules we make decisions by.">Четыре правила, по которым мы принимаем решения.</p>
+</div>
+<ul class="plist">
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1B2638"/><circle cx="22" cy="22" r="7" fill="#7FD4FF"/></svg><div><h3 data-ru="Простота" data-en="Simplicity">Простота</h3><p data-ru="Одна кнопка лучше десяти настроек. Сложное прячем внутрь." data-en="One button beats ten settings. The complex part stays inside.">Одна кнопка лучше десяти настроек. Сложное прячем внутрь.</p></div></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1B2638"/><path d="M22 11l9 4v7c0 6-4 10-9 12-5-2-9-6-9-12v-7z" fill="none" stroke="#7FD4FF" stroke-width="2.5" stroke-linejoin="round"/></svg><div><h3 data-ru="Бережность к данным" data-en="Care for data">Бережность к данным</h3><p data-ru="Собираем только то, без чего программа не может работать." data-en="We collect only what the app cannot work without.">Собираем только то, без чего программа не может работать.</p></div></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1B2638"/><path d="M12 26a10 10 0 0 1 20 0" fill="none" stroke="#3A4860" stroke-width="3" stroke-linecap="round"/><path d="M22 26l6-7" stroke="#7FD4FF" stroke-width="3" stroke-linecap="round"/></svg><div><h3 data-ru="Скорость" data-en="Speed">Скорость</h3><p data-ru="Программа должна открываться сразу и не тормозить телефон." data-en="An app should open instantly and never slow your phone down.">Программа должна открываться сразу и не тормозить телефон.</p></div></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1B2638"/><path d="M14 22l6 6 11-12" fill="none" stroke="#7FD4FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3 data-ru="Честность" data-en="Honesty">Честность</h3><p data-ru="Говорим прямо, что умеет программа и чего не умеет." data-en="We say plainly what an app can and cannot do.">Говорим прямо, что умеет программа и чего не умеет.</p></div></li>
+</ul>
+</div>
+</section>
+
+<section class="band close">
+<div class="wrap cbox">
+<div>
+<h2 data-ru="Мы только начинаем" data-en="We are just getting started">Мы только начинаем</h2>
+<p class="lead" data-ru="Скоро здесь появятся наши продукты и способы связаться с нами." data-en="Our products and ways to reach us will appear here soon.">Скоро здесь появятся наши продукты и способы связаться с нами.</p>
+</div>
+<svg viewBox="0 0 82 81" aria-hidden="true"><use href="#mark"/></svg>
+</div>
+</section>
+
+<footer>
+<div class="fin">
+<a class="brand" href="#top" style="font-size:17px"><svg aria-hidden="true" style="width:24px;height:24px"><use href="#mark"/></svg>Orvenlay</a>
+<span>© 2026 Orvenlay</span>
+</div>
+</footer>
+
+<script>
+{
+  const echo = document.getElementById('echo');
+  const rings = [300, 345, 385];
+  echo.innerHTML = rings.map((r, i) => `<circle cx="400" cy="400" r="${r}" stroke-opacity="${(0.14 - i * 0.04).toFixed(2)}" stroke-width="${2 - i * 0.5}"/>`).join('');
+
+  const titles = { ru: 'Orvenlay — студия разработки', en: 'Orvenlay — software studio' };
+  const bRu = document.getElementById('l-ru');
+  const bEn = document.getElementById('l-en');
+  const setLang = (l) => {
+    document.documentElement.lang = l;
+    for (const el of document.querySelectorAll('[data-ru]')) el.textContent = el.dataset[l];
+    bRu.setAttribute('aria-pressed', String(l === 'ru'));
+    bEn.setAttribute('aria-pressed', String(l === 'en'));
+    try { localStorage.setItem('orv-lang', l); } catch (e) {}
+  };
+  bRu.addEventListener('click', () => setLang('ru'));
+  bEn.addEventListener('click', () => setLang('en'));
+  let start = 'ru';
+  try { start = localStorage.getItem('orv-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
+  if (start !== 'ru') setLang(start);
+}
+</script>
+</body>
+</html>
