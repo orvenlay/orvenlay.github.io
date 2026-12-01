@@ -211,17 +211,20 @@
 <div class="row2">
 <label for="fb-prod"><span data-ru="Продукт" data-en="Product">Продукт</span>
 <select id="fb-prod"><option value="NOX">NOX</option><option value="X-Fleet">X-Fleet</option><option value="site" data-ru="Сайт / другое" data-en="Website / other">Сайт / другое</option></select></label>
-<label for="fb-name"><span data-ru="Как к вам обращаться (необязательно)" data-en="Your name (optional)">Как к вам обращаться (необязательно)</span>
+<label for="fb-name"><span data-ru="Имя (необязательно)" data-en="Name (optional)">Имя (необязательно)</span>
 <input id="fb-name" autocomplete="name"></label>
 </div>
+<label for="fb-mail"><span data-ru="Почта для ответа (необязательно)" data-en="Email for a reply (optional)">Почта для ответа (необязательно)</span>
+<input id="fb-mail" type="email" autocomplete="email" inputmode="email"></label>
+<input type="checkbox" id="fb-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
 <label for="fb-text"><span data-ru="Сообщение" data-en="Message">Сообщение</span>
 <textarea id="fb-text" data-ph-ru="Например: хочу, чтобы в NOX был тёмный виджет…" data-ph-en="For example: I wish NOX had a dark widget…" placeholder="Например: хочу, чтобы в NOX был тёмный виджет…"></textarea></label>
 <div class="cta" style="margin-top:0;align-items:center">
-<button class="btn p" type="submit" data-ru="Отправить письмом" data-en="Send by email">Отправить письмом</button>
+<button class="btn p" type="submit" id="fb-send" data-ru="Отправить" data-en="Send">Отправить</button>
 <button class="copy" type="button" id="fb-copy" data-ru="Скопировать текст" data-en="Copy text">Скопировать текст</button>
 </div>
 <p class="ok" id="fb-ok" aria-live="polite"></p>
-<p class="hint" data-ru="Кнопка откроет вашу почту с готовым письмом на hello@orvenlay.online. Если почта не открылась, скопируйте текст и отправьте на этот адрес сами." data-en="The button opens your email app with a ready message to hello@orvenlay.online. If nothing opens, copy the text and send it to that address yourself.">Кнопка откроет вашу почту с готовым письмом на hello@orvenlay.online. Если почта не открылась, скопируйте текст и отправьте на этот адрес сами.</p>
+<p class="hint" data-ru="Сообщение уходит прямо с сайта, почтовое приложение не нужно. Пароли и платёжные данные сюда не пишите." data-en="The message is sent right from the site, no email app needed. Do not write passwords or payment details here.">Сообщение уходит прямо с сайта, почтовое приложение не нужно. Пароли и платёжные данные сюда не пишите.</p>
 </form>
 </div>
 </div>
@@ -263,12 +266,31 @@
     const body = text + (name ? '\n\n— ' + name : '');
     return { en, subject, body, text };
   };
-  f.addEventListener('submit', (e) => {
+  const KEY = '33de6b11-a918-4329-8074-c234e7325926';
+  const btn = document.getElementById('fb-send');
+  const mailto = (m) => 'mailto:hello@orvenlay.online?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const m = build();
     if (!m.text) { ok.textContent = m.en ? 'Please write a message first.' : 'Сначала напишите сообщение.'; document.getElementById('fb-text').focus(); return; }
-    location.href = 'mailto:hello@orvenlay.online?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
-    ok.textContent = m.en ? 'Your email app should open now. Thank you!' : 'Сейчас откроется ваша почта. Спасибо!';
+    if (document.getElementById('fb-bot').checked) return;
+    const mail = document.getElementById('fb-mail').value.trim();
+    btn.disabled = true;
+    ok.textContent = m.en ? 'Sending…' : 'Отправляем…';
+    try {
+      const data = { access_key: KEY, subject: 'Orvenlay · ' + m.subject, from_name: 'Сайт orvenlay.online', message: m.body, botcheck: false };
+      if (mail) data.email = mail;
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.message || r.status);
+      f.reset();
+      ok.textContent = m.en ? 'Sent. Thank you!' : 'Отправлено. Спасибо!';
+    } catch (err) {
+      ok.innerHTML = '';
+      ok.append(m.en ? 'Could not send. ' : 'Не получилось отправить. ');
+      const a = document.createElement('a'); a.href = mailto(m); a.textContent = m.en ? 'Send by email instead' : 'Отправить письмом';
+      ok.append(a);
+    } finally { btn.disabled = false; }
   });
   document.getElementById('fb-copy').addEventListener('click', async () => {
     const m = build();
