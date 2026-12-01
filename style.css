@@ -179,3 +179,16 @@ pre{margin:0;background:#0E141D;border:1px solid var(--line);border-radius:14px;
 
 @media(max-width:900px){.prods,.split,.cols,.phead .wrap{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:repeat(2,minmax(0,1fr))}.phead .pic svg{max-width:300px}}
 @media(max-width:600px){.feats{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.phead .pic{order:-1}.phead .pic svg{max-width:220px}}
+/* карточки кошельков с QR */
+.wallets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wal{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:start;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:16px;background:var(--bg2)}
+.wal .qr{width:132px;height:132px;background:#fff;border-radius:12px;padding:6px}
+.wal .qr img{width:100%;height:100%;display:block}
+.wal .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.wal .top b{font-weight:700;font-size:18px}
+.wal .net{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.wal .row{display:flex;align-items:center;gap:8px;background:#0E141D;border-radius:10px;padding:8px 8px 8px 12px}
+.wal code{flex:1;min-width:0;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#CFE6FF;overflow-wrap:anywhere}
+.wal .note{margin-top:10px;font-size:13.5px;color:#F5B86A}
+@media(max-width:900px){.wallets{grid-template-columns:1fr}}
+@media(max-width:480px){.wal{grid-template-columns:1fr}.wal .qr{width:150px;height:150px}}
