@@ -22,3 +22,7 @@
 .ny-paused .dot{transform:translate(170px,0)}
 .ny-paused .ny-hint{display:none}
 @media(max-width:600px){.ny-box{margin-top:26px}.ny-ctl{width:100%}}
+/* планшеты и узкие окна: кольцо меньше, чтобы хвоя не заходила на текст */
+@media(min-width:601px) and (max-width:1199px){.ny .hero .art{width:54vw;right:-6vw}}
+@media(min-width:601px) and (max-width:900px){.ny .hero .art{width:52vw;right:-14vw}}
+@media(min-width:601px) and (max-width:760px){.ny .htext .lead{max-width:34ch}}
