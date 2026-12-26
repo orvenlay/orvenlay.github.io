@@ -1,0 +1,24 @@
+/* Новогоднее оформление главной. Включается из ny.js с 15 декабря по 14 января.
+   Убрать совсем: удалить ny.css, ny.js и две строки в index.html */
+.ny{--gold:#FFD27A;--red:#FF6F6F;--snow:#EAF0F8}
+.ny-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ny .htext h1{position:relative;width:fit-content;color:#8FC3F7}
+.ny-cap{position:absolute;pointer-events:none}
+.ny-bulb{animation:ny-tw 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes ny-tw{0%,100%{opacity:1}50%{opacity:.45}}
+.ny-star{animation:ny-spin 14s linear infinite;transform-origin:470px 400px}
+@keyframes ny-spin{to{transform:rotate(360deg)}}
+.ny-box{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;margin-top:32px}
+.ny-count b{display:block;font-weight:600;font-size:17px;color:var(--gold);margin-bottom:6px}
+.ny-count.done b{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;line-height:1.15;margin:0}
+.ny-count.done .ny-t{display:none}
+.ny-t{display:flex;gap:18px}
+.ny-t span{display:grid;color:var(--mute);font-size:14px;line-height:1.3}
+.ny-t i{font-style:normal;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ny-ctl{display:grid;gap:2px;font-size:14px;color:var(--mute);justify-items:start}
+.ny-ctl button{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:#4A5A74;text-underline-offset:4px}
+.ny-ctl button:hover{text-decoration-color:var(--ink)}
+.ny-paused .ny-bulb,.ny-paused .ny-star,.ny-paused .dot{animation:none}
+.ny-paused .dot{transform:translate(170px,0)}
+.ny-paused .ny-hint{display:none}
+@media(max-width:600px){.ny-box{margin-top:26px}.ny-ctl{width:100%}}
